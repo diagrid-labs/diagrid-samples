@@ -1,15 +1,14 @@
 using Diagrid.Aspire.Hosting.Catalyst;
-using Microsoft.AspNetCore.Components.Authorization;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
 var catalystProject = builder.AddCatalystProject("catalyst-aspire")
     .WithCatalystKvStore();
 
-var apiService = builder.AddProject<Projects.CatalystAspireApp_ApiService>("apiservice")
+var apiService = builder.AddDotnetProject("apiservice", "../CatalystAspireApp.ApiService/CatalystAspireApp.ApiService.csproj")
     .WithCatalyst(catalystProject);
 
-builder.AddProject<Projects.CatalystAspireApp_Web>("webfrontend")
+builder.AddDotnetProject("webfrontend", "../CatalystAspireApp.Web/CatalystAspireApp.Web.csproj")
     .WithExternalHttpEndpoints()
     .WithHttpHealthCheck("/health")
     .WithReference(apiService)
