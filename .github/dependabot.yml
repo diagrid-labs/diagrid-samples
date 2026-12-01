@@ -1,18 +1,12 @@
 version: 2
 updates:
   - package-ecosystem: nuget
-    # No central package management here: every project folder is listed, including the AppHosts.
-    # The Python samples under dapr-agents/ aren't covered.
-    directories:
-      - "/workflow/csharp/CatalystAspire/CatalystAspireApp-Start/CatalystAspireApp.ApiService"
-      - "/workflow/csharp/CatalystAspire/CatalystAspireApp-Start/CatalystAspireApp.AppHost"
-      - "/workflow/csharp/CatalystAspire/CatalystAspireApp-Start/CatalystAspireApp.ServiceDefaults"
-      - "/workflow/csharp/CatalystAspire/CatalystAspireApp-Start/CatalystAspireApp.Web"
-      - "/workflow/csharp/CatalystAspire/CatalystAspireApp-Final/CatalystAspireApp.ApiService"
-      - "/workflow/csharp/CatalystAspire/CatalystAspireApp-Final/CatalystAspireApp.AppHost"
-      - "/workflow/csharp/CatalystAspire/CatalystAspireApp-Final/CatalystAspireApp.ServiceDefaults"
-      - "/workflow/csharp/CatalystAspire/CatalystAspireApp-Final/CatalystAspireApp.Web"
-      - "/workflow/csharp/CatalystAspire/CatalystAspireApp-Final/CatalystAspireApp.Tests"
+    # Both CatalystAspireApp-Start and -Final use central package management: versions live in
+    # workflow/csharp/CatalystAspire/Directory.Packages.props. The AppHosts get Aspire.Hosting.AppHost
+    # from the Aspire.AppHost.Sdk version in their csproj. Dependabot only looks for a solution or project
+    # file directly in this folder, so CatalystAspire.slnx lists the projects of both. The Python samples
+    # under dapr-agents/ aren't covered.
+    directory: "/workflow/csharp/CatalystAspire"
     schedule:
       interval: weekly
     groups:
@@ -35,6 +29,14 @@ updates:
         update-types: ["version-update:semver-major"]
       # CommunityToolkit.Aspire.Hosting.Dapr stays on 13.0.0, the version that works with Aspire 17.
       - dependency-name: "CommunityToolkit.Aspire.*"
+        update-types: ["version-update:semver-major"]
+      # The READMEs pin the Aspire CLI to 17.0.0, so Aspire.* stays on 17.x until the READMEs move
+      # to the next major with it.
+      - dependency-name: "Aspire.*"
+        update-types: ["version-update:semver-major"]
+      # Microsoft.OpenApi is pinned to 2.7.5 for a security advisory. Microsoft.AspNetCore.OpenApi 10
+      # needs 2.x, so it stays off 3.x until that package supports it.
+      - dependency-name: "Microsoft.OpenApi"
         update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions

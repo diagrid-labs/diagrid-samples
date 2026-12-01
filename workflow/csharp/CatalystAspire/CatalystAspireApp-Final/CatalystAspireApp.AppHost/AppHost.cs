@@ -5,10 +5,10 @@ var builder = DistributedApplication.CreateBuilder(args);
 var catalystProject = builder.AddCatalystProject("catalyst-aspire")
     .WithCatalystKvStore();
 
-var apiService = builder.AddDotnetProject("apiservice", "../CatalystAspireApp.ApiService/CatalystAspireApp.ApiService.csproj")
+var apiService = builder.AddProject<Projects.CatalystAspireApp_ApiService>("apiservice")
     .WithCatalyst(catalystProject);
 
-builder.AddDotnetProject("webfrontend", "../CatalystAspireApp.Web/CatalystAspireApp.Web.csproj")
+builder.AddProject<Projects.CatalystAspireApp_Web>("webfrontend")
     .WithExternalHttpEndpoints()
     .WithHttpHealthCheck("/health")
     .WithReference(apiService)

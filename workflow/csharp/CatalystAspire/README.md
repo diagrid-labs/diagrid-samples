@@ -22,7 +22,7 @@ For running this locally with Dapr you need:
 - The [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/). Remove an older runtime and initialize 1.19.2:
 
   ```bash
-  dapr uninstall
+  dapr uninstall --all
   dapr init --runtime-version 1.19.2
   dapr --version
   ```

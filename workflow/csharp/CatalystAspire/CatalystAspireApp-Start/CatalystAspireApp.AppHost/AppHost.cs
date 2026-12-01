@@ -19,7 +19,7 @@ var cache = builder
     .WithDataVolume("workflow-state-data")
     ;
 
-var apiService = builder.AddDotnetProject("apiservice", "../CatalystAspireApp.ApiService/CatalystAspireApp.ApiService.csproj")
+var apiService = builder.AddProject<Projects.CatalystAspireApp_ApiService>("apiservice")
     .WithDaprSidecar(new DaprSidecarOptions
         {
             LogLevel = "debug",
@@ -49,7 +49,7 @@ builder
     ;
 
 
-builder.AddDotnetProject("webfrontend", "../CatalystAspireApp.Web/CatalystAspireApp.Web.csproj")
+builder.AddProject<Projects.CatalystAspireApp_Web>("webfrontend")
     .WithExternalHttpEndpoints()
     .WithHttpHealthCheck("/health")
     .WithReference(apiService)
