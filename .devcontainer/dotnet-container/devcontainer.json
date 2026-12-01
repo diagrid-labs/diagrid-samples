@@ -3,10 +3,13 @@
 {
 	"name": "C# (.NET)",
 	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-	"image": "mcr.microsoft.com/devcontainers/dotnet:2-10.0-noble",
+	"image": "mcr.microsoft.com/devcontainers/dotnet:1-10.0-noble",
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
-	// "features": {},
+	// Docker is needed for the Valkey and Diagrid Dev Dashboard containers.
+	"features": {
+		"ghcr.io/devcontainers/features/docker-in-docker:2": {}
+	},
 
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
 	// "forwardPorts": [5000, 5001],
@@ -17,7 +20,7 @@
 	// }
 
 	// Use 'postCreateCommand' to run commands after the container is created.
-	"postCreateCommand": "bash .devcontainer/post-create.sh"
+	"postCreateCommand": "bash .devcontainer/dotnet-container/post-create.sh"
 
 	// Configure tool-specific properties.
 	// "customizations": {},
