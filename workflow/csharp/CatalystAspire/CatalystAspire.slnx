@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/CatalystAspireApp-Final/">
+    <Project Path="CatalystAspireApp-Final/CatalystAspireApp.ApiService/CatalystAspireApp.ApiService.csproj" />
+    <Project Path="CatalystAspireApp-Final/CatalystAspireApp.AppHost/CatalystAspireApp.AppHost.csproj" />
+    <Project Path="CatalystAspireApp-Final/CatalystAspireApp.ServiceDefaults/CatalystAspireApp.ServiceDefaults.csproj" />
+    <Project Path="CatalystAspireApp-Final/CatalystAspireApp.Tests/CatalystAspireApp.Tests.csproj" />
+    <Project Path="CatalystAspireApp-Final/CatalystAspireApp.Web/CatalystAspireApp.Web.csproj" />
+  </Folder>
+  <Folder Name="/CatalystAspireApp-Start/">
+    <Project Path="CatalystAspireApp-Start/CatalystAspireApp.ApiService/CatalystAspireApp.ApiService.csproj" />
+    <Project Path="CatalystAspireApp-Start/CatalystAspireApp.AppHost/CatalystAspireApp.AppHost.csproj" />
+    <Project Path="CatalystAspireApp-Start/CatalystAspireApp.ServiceDefaults/CatalystAspireApp.ServiceDefaults.csproj" />
+    <Project Path="CatalystAspireApp-Start/CatalystAspireApp.Web/CatalystAspireApp.Web.csproj" />
+  </Folder>
+</Solution>

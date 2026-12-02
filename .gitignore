@@ -4,3 +4,5 @@
 .claude
 .DS_Store
 .diagrid
+# Shared CI scripts checked out by the reusable smoke workflow
+.ci-shared/

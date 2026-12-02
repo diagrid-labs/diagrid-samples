@@ -13,12 +13,8 @@ builder.Services.AddProblemDetails();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddDaprWorkflow(options =>
-{
-    options.RegisterWorkflow<FirstWorkflow>();
-    options.RegisterActivity<FirstActivity>();
-    options.RegisterActivity<SecondActivity>();
-});
+// The Dapr.Workflow source generator registers FirstWorkflow, FirstActivity and SecondActivity.
+builder.Services.AddDaprWorkflow(_ => { });
 
 var app = builder.Build();
 

@@ -1,4 +1,4 @@
-<Project Sdk="Aspire.AppHost.Sdk/13.1.2">
+<Project Sdk="Aspire.AppHost.Sdk/17.0.0">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -6,6 +6,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <UserSecretsId>5c545248-d670-4f7a-a7ac-ac75d2b2080e</UserSecretsId>
+    <!-- The Diagrid Aspire tutorial (docs.diagrid.io) uses Aspire.AppHost.Sdk with ProjectReferences and
+         AddProject<Projects.*>. Aspire 17 marks both obsolete, but they still work, so this sample keeps them
+         to match the tutorial. Move both to AddDotnetProject when the tutorial does. -->
+    <NoWarn>$(NoWarn);ASPIRE012;CS0618</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
@@ -14,8 +18,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Aspire.Hosting.Valkey" Version="13.1.2" />
-    <PackageReference Include="CommunityToolkit.Aspire.Hosting.Dapr" Version="13.0.0" />
+    <PackageReference Include="Aspire.Hosting.Valkey" />
+    <PackageReference Include="CommunityToolkit.Aspire.Hosting.Dapr" />
   </ItemGroup>
 
   <ItemGroup>

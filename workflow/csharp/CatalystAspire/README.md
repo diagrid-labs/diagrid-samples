@@ -18,9 +18,28 @@ The application consists of:
 
 For running this locally with Dapr you need:
 - A container runtime such as [Docker Desktop](https://www.docker.com/products/docker-desktop) or [Podman](https://podman.io/)
-- [.NET 10](https://dotnet.microsoft.com/en-us/download)
-- [Aspire CLI](https://aspire.dev/get-started/install-cli/)
-- [Dapr](https://docs.dapr.io/getting-started/install-dapr-cli/)
+- [.NET 10](https://dotnet.microsoft.com/en-us/download) (SDK 10.0.400 or later)
+- The [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/). Remove an older runtime and initialize 1.19.2:
+
+  ```bash
+  dapr uninstall --all
+  dapr init --runtime-version 1.19.2
+  dapr --version
+  ```
+
+- The [Aspire CLI](https://aspire.dev/get-started/install-cli/), pinned to 17.0.0 (an Aspire 13 CLI can't run these AppHosts):
+
+  ```bash
+  curl -sSL https://aka.ms/aspire/get/install.sh | bash -s -- --version 17.0.0
+  ```
+
+  On Windows (PowerShell):
+
+  ```powershell
+  & ([scriptblock]::Create((irm https://aka.ms/aspire/get/install.ps1))) -Version 17.0.0
+  ```
+
+  Check it with `aspire --version`.
 
 For the Diagrid Aspire integration, you'll need:
 - [A Diagrid account](https://www.diagrid.io/catalyst)
@@ -30,7 +49,7 @@ For the Diagrid Aspire integration, you'll need:
 
 This is the Aspire solution that uses the local Dapr Workflow engine and the Redis/Valkey state store.
 
-1. Navigate to the Aspire solution in this folder: `workflow\csharp\CatalystAspire\CatalystAspireApp-Final`.
+1. Navigate to the Aspire solution in this folder: `workflow/csharp/CatalystAspire/CatalystAspireApp-Start`.
 2. Start the Aspire application:
 
     ```bash
@@ -51,6 +70,14 @@ This is the Aspire solution that uses the local Dapr Workflow engine and the Red
 
     ![Diagrid Dev Dashboard](img/diagrid-dev-dashboard.png)
 
+
+## Run the tests
+
+CatalystAspireApp-Final has unit tests for the workflow and its activities. From the `CatalystAspireApp-Final` folder:
+
+```bash
+dotnet test --solution CatalystAspireApp.sln
+```
 
 ## Run the application in CatalystAspireApp-Final
 
