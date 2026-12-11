@@ -219,17 +219,6 @@ wheels = [
 ]
 
 [[package]]
-name = "catalyst-quickstarts"
-version = "0.1.0"
-source = { virtual = "." }
-dependencies = [
-    { name = "dapr-agents" },
-]
-
-[package.metadata]
-requires-dist = [{ name = "dapr-agents", specifier = "==0.12.0" }]
-
-[[package]]
 name = "certifi"
 version = "2026.2.25"
 source = { registry = "https://pypi.org/simple" }
@@ -610,6 +599,17 @@ sdist = { url = "https://files.pythonhosted.org/packages/91/9b/4a2ea29aeba624712
 wheels = [
     { url = "https://files.pythonhosted.org/packages/e3/26/57c6fb270950d476074c087527a558ccb6f4436657314bfb6cdf484114c4/docker-7.1.0-py3-none-any.whl", hash = "sha256:c96b93b7f0a746f9e77d325bcfb87422a3d8bd4f03136ae8a85b37f1898d5fc0", size = 147774, upload-time = "2024-05-23T11:13:55.01Z" },
 ]
+
+[[package]]
+name = "durable-agentic-patterns"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "dapr-agents" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "dapr-agents", specifier = "==0.12.0" }]
 
 [[package]]
 name = "durabletask-dapr"
